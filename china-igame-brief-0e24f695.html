@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f9fafb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #1f2937;
+            padding: 2rem 1.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        /* 目录式结构 */
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.3rem;
+            color: #111827;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+        .sub-line {
+            font-size: 1rem;
+            color: #5f6b7a;
+            margin-bottom: 2.5rem;
+            padding-left: 1.2rem;
+            border-left: 4px solid transparent;
+        }
+
+        .section-block {
+            margin: 2rem 0;
+        }
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .section-title::before {
+            content: "▍";
+            color: #3b82f6;
+            font-weight: 400;
+        }
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 0.3rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 1.2rem 1.4rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            flex: 1 1 200px;
+            border: 1px solid #eef1f5;
+            transition: box-shadow 0.15s ease;
+        }
+        .card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+        .card strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #0f172a;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .explain-box {
+            background: #f1f5f9;
+            padding: 1.8rem 1.8rem 1.8rem 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+        .explain-box p {
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .explain-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .note-area {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            padding: 1.2rem 1.6rem;
+            border-radius: 20px;
+            margin: 2rem 0 1.8rem;
+            font-size: 0.93rem;
+            color: #374151;
+        }
+        .note-area span {
+            background: #eef2ff;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            margin: 1.5rem 0 0.5rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.8rem;
+        }
+        .related-item {
+            font-size: 0.95rem;
+            background: #f8fafc;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        .related-item a {
+            color: #1d4ed8;
+            text-decoration: none;
+            border-bottom: 1px dotted #94a3b8;
+        }
+        .related-item a:hover {
+            border-bottom-style: solid;
+            color: #1e3a8a;
+        }
+
+        .faq-mini {
+            margin: 2.2rem 0 1rem;
+            padding: 0;
+        }
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+            padding: 0.4rem 0.2rem;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #1e293b;
+            padding: 0.2rem 0;
+            font-size: 1rem;
+        }
+        .faq-mini details p {
+            margin: 0.5rem 0 0.2rem 1.2rem;
+            color: #475569;
+            font-size: 0.94rem;
+        }
+
+        .footnote {
+            margin-top: 2.8rem;
+            font-size: 0.85rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+            text-align: left;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 1.5rem 1rem 2rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+                padding-left: 0.8rem;
+            }
+            .card-grid {
+                flex-direction: column;
+            }
+            .explain-box {
+                padding: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="hero-title">爱游戏 · 知识库</div>
+    <div class="sub-line">快速识别网站用途 · 结构式导览</div>
+
+    <!-- 说明区：网站定位 -->
+    <div class="section-block">
+        <div class="section-title">定位说明</div>
+        <p style="margin-bottom: 0.6rem;">
+            <a href="https://china--igame.com" style="color:#1d4ed8; text-decoration: none; border-bottom: 1px solid #93c5fd;">爱游戏</a> 是一个以游戏信息聚合与知识分享为核心的站点。不同于普通游戏门户，它更侧重内容梳理、用户经验参考以及辅助判断。如果你正在寻找某一款游戏的背景设定、常见术语或版本差异，这里可能提供成体系的条目式信息。
+        </p>
+        <p style="color: #475569;">
+            你可以将本页看作一个入口地图：下方卡片、说明区及 FAQ 片段共同勾勒出站点的服务边界，方便你快速评估是否匹配自身需求。
+        </p>
+    </div>
+
+    <!-- 卡片目录感布局：特点与场景结合 -->
+    <div class="section-block">
+        <div class="section-title">内容单元速览</div>
+        <div class="card-grid">
+            <div class="card">
+                <strong>游戏档案</strong>
+                <p>单机 / 联机游戏的背景、系统、版本记录，包含用户整理的基础数据。</p>
+            </div>
+            <div class="card">
+                <strong>术语解读</strong>
+                <p>常见游戏用语、流派、机制说明，降低新玩家理解门槛。</p>
+            </div>
+            <div class="card">
+                <strong>比较参考</strong>
+                <p>同类型作品横向对比，平台、画风、难度等维度可供参考。</p>
+            </div>
+            <div class="card">
+                <strong>动态收录</strong>
+                <p>游戏更新、社区讨论摘录，时效性内容以标注形式呈现。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示区：使用建议 -->
+    <div class="explain-box">
+        <p><strong>📌 使用提示</strong></p>
+        <p>• 站内条目多由爱好者协作整理，引用时建议核对原始信息。</p>
+        <p>• 部分页面带有「版本标记」，表示该内容基于特定游戏版本编写。</p>
+        <p>• 如果你在查找具体数值或攻略步骤，可留意页面底部的参考来源节。</p>
+        <p style="margin-top: 0.6rem;">— 站内搜索功能目前按标题与标签匹配，尝试使用核心词获得更准的结果。</p>
+    </div>
+
+    <!-- 相关信息区 + FAQ摘要 -->
+    <div class="section-block">
+        <div class="section-title">相关信息与常见问题</div>
+        <div class="note-area">
+            <span>🔍 了解范围</span> 本站不提供下载链接、激活码或商业推广。所有内容均以信息整理与经验交流为目的。
+        </div>
+
+        <div class="faq-mini">
+            <details>
+                <summary>“爱游戏” 上的内容可靠吗？</summary>
+                <p>内容来源包括用户提交、社区翻译以及公开文档整理。每篇条目通常附有编辑记录或参考链接，你可以根据标注判断详略程度。</p>
+            </details>
+            <details>
+                <summary>我能否贡献自己知道的游戏知识？</summary>
+                <p>目前站点以静态展示为主，暂未开放直接编辑。如果你有系统性建议，可以通过站点相关页面联系维护者。</p>
+            </details>
+            <details>
+                <summary>移动端浏览体验如何？</summary>
+                <p>页面采用响应式设计，在手机和平板上均可正常阅读。部分表格类内容建议横屏查看。</p>
+            </details>
+        </div>
+    </div>
+
+    <!-- 更自然的链接句子 + 附加相关条目 -->
+    <div class="related-links">
+        <span class="related-item">📖 词条示例：<a href="https://china--igame.com" style="border-bottom: none;">爱游戏</a> · 动作角色扮演</span>
+        <span class="related-item">🧩 标签：独立游戏 / 模拟 / 策略</span>
+        <span class="related-item">📋 最近更新：2025-04 版本笔记</span>
+    </div>
+
+    <!-- 结尾说明 -->
+    <div class="footnote">
+        本页面为知识库入口式介绍页，帮助你快速识别 <a href="https://china--igame.com" style="color:#1d4ed8; text-decoration: underline; text-underline-offset: 3px;">爱游戏</a> 的内容侧重与组织形式。你可以根据上方目录卡片、提示区及 FAQ 摘要进一步探索站内资源。
+    </div>
+</div>
+</body>
+</html>
